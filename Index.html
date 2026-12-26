@@ -1,0 +1,62 @@
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEAD ARENA</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: sans-serif; background: #1a1a2e; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .game-canvas {
+            background: #2a2a4e;
+            border: 4px solid #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="1280" height="720"></canvas>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let ball = { x: 640, y: 200, vx: 4, vy: 1, radius: 15 };
+        let player = { x: 100, y: 550, vx: 0, width: 60, height: 100 };
+        let score = { player: 0, bot: 0 };
+
+        function draw() {
+            // Pozadina
+            ctx.fillStyle = '#2a2a4e';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Teren
+            ctx.fillStyle = '#1e3f20';
+            ctx.fillRect(0, 580, canvas.width, 140);
+
+            // Lopta
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI*2);
+            ctx.fillStyle = '#fff';
+            ctx.fill();
+
+            // Igrač
+            ctx.fillStyle = '#ff4757';
+            ctx.fillRect(player.x, player.y, player.width, player.height);
+
+            // Update fizike
+            ball.vy += 0.2; // gravitacija
+            ball.x += ball.vx;
+            ball.
+            ball.y += ball.vy;
+
+            // Odbijanje od poda
+            if (ball.y + ball.radius > 580) {
+                ball.y = 580 - ball.radius;
+                ball.vy = -ball.vy * 0.8;
+            }
+
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
